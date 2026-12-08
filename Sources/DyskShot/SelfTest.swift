@@ -1,4 +1,5 @@
 import AVFoundation
+import CoreImage
 import AppKit
 import ScreenCaptureKit
 
@@ -149,6 +150,25 @@ enum SelfTest {
         if let cg = ocrImg.cgImage(forProposedRect: nil, context: nil, hints: nil) {
             let text = await OCR.text(in: cg, language: nil, separator: " ")
             check("OCR text recognition", text.contains("DyskShot"), "\"\(text)\"")
+        }
+        // Tight 1x crop of small text (text touching the edges) — Vision misses these without padding/upscaling.
+        let attr = NSAttributedString(string: "Hello", attributes: [.font: NSFont.systemFont(ofSize: 11), .foregroundColor: NSColor.black])
+        let tight = NSImage(size: attr.size(), flipped: false) { r in NSColor.white.setFill(); r.fill(); attr.draw(at: .zero); return true }
+        var tightRect = NSRect(origin: .zero, size: attr.size())
+        if let cg = tight.cgImage(forProposedRect: &tightRect, context: nil, hints: [.ctm: AffineTransform.identity]) {
+            let text = await OCR.text(in: cg, language: nil, separator: " ")
+            check("OCR tight small crop", text == "Hello", "\"\(text)\" \(cg.width)x\(cg.height)")
+        }
+
+        // QR code
+        if let f = CIFilter(name: "CIQRCodeGenerator") {
+            f.setValue(Data("https://dysklab.fanny.dev/?qr=selftest".utf8), forKey: "inputMessage")
+            f.setValue("M", forKey: "inputCorrectionLevel")
+            if let out = f.outputImage?.transformed(by: CGAffineTransform(scaleX: 10, y: 10)),
+               let qr = CIContext().createCGImage(out.clampedToExtent(), from: out.extent.insetBy(dx: -40, dy: -40)) {
+                let codes = await OCR.codes(in: qr)
+                check("QR code scan", codes == ["https://dysklab.fanny.dev/?qr=selftest"], codes.first ?? "none")
+            }
         }
 
         // 6. History / Quick Access / Pin / Editor / Desktop

@@ -59,8 +59,9 @@ To install it, copy `build/DyskShot.app` to `/Applications`. After `git pull`, r
 - **Quick Access overlay:** copy, save, annotate, pin, OCR, upload, and drag out to any app. It can close by itself.
 - **Annotate:** crop, background presets, rectangle, filled rectangle, ellipse, line, arrow (four styles), text,
   pixelate, spotlight, counter, pencil, and highlighter, with undo and redo, zoom, and "Drag Me".
-- **Text recognition (OCR):** copies the text from any area, with or without line breaks, in the languages Vision
-  supports.
+- **Text & QR scanner:** copies the text from any area, with or without line breaks, in the languages Vision
+  supports. If the selection contains a QR code or barcode, DyskShot copies its content instead, and can open QR links
+  in your browser.
 - **Pin to screen:** floating, always-on-top screenshots. Scroll to resize them.
 - **Screen recording:** a resizable area with a W × H HUD, microphone and system audio, a camera bubble, click
   highlights, keystrokes, a countdown, and a dimmed background. It records to MP4 (H.264 or HEVC) or GIF.
@@ -88,7 +89,7 @@ Every action can have a global shortcut in **Settings > Shortcuts**. These are t
 | Capture area | ⌃⇧4 |
 | Capture window | ⌃⇧5 |
 | Capture fullscreen | ⌃⇧3 |
-| Capture text (OCR) | ⌃⇧2 |
+| Capture text / QR code | ⌃⇧2 |
 | Record screen / stop | ⌃⇧6 |
 
 While selecting, drag to pick an area. **Space** switches to window mode, **Shift** keeps it square, and **Esc** or a
@@ -138,7 +139,7 @@ Sources/DyskShot/
   SelfTest.swift           in-app end-to-end test
 ```
 
-- **Self-test:** `open -n --env DYSKSHOT_SELFTEST=/tmp/dyskshot-selftest/report.txt build/DyskShot.app` runs 46
+- **Self-test:** `open -n --env DYSKSHOT_SELFTEST=/tmp/dyskshot-selftest/report.txt build/DyskShot.app` runs 48
   checks inside the real app, covering capture, encoding, annotation, OCR, overlays, settings, hotkeys, recording with
   system audio, GIF, the video editor, compression, the Keychain, and the OAuth loopback. Artifacts are written next to
   the report.

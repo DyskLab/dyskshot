@@ -42,7 +42,7 @@ enum Prefs {
         // Advanced
         "fileNameTemplate": "DyskShot %Y-%m-%d at %H.%M.%S", "askName": false, "retinaSuffix": true,
         "clipboardMode": 0, "pin.rounded": true, "pin.shadow": true, "pin.border": true,
-        "historyIndex": 3, "ocr.language": 0, "ocr.lineBreaks": true, "api.enabled": false,
+        "historyIndex": 3, "ocr.language": 0, "ocr.lineBreaks": true, "ocr.codes": true, "ocr.openLinks": false, "api.enabled": false,
     ]
 
     static func register() {

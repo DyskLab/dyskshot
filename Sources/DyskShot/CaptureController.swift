@@ -128,7 +128,10 @@ final class CaptureController {
                     }
                 }
             }
-            guard var c = capture else { return }
+            guard var c = capture else {
+                if ocr { Toast.show("Couldn't capture the selection", symbol: "exclamationmark.triangle.fill") }
+                return
+            }
             if ocr { OCR.recognize(c); return }
             if isWindow {
                 c = ImageOps.composeWindow(c, screen: screen,

@@ -63,7 +63,7 @@ enum HotAction: String, CaseIterable {
         case .captureAreaPin: "Capture Area & Pin to the Screen"
         case .recordScreen: "Record Screen / Stop Recording"
         case .recordGIF: "Record GIF / Stop Recording"
-        case .captureText: "Capture Text"
+        case .captureText: "Capture Text / QR Code"
         case .captureTextLineBreaks: "Capture Text With Line Breaks"
         case .captureTextNoLineBreaks: "Capture Text Without Line Breaks"
         case .toggleOverlays: "Hide/Show Overlays"
@@ -84,7 +84,7 @@ enum HotAction: String, CaseIterable {
     /// Short title for the menu bar.
     var menuTitle: String {
         switch self {
-        case .captureText: "Capture Text (OCR)"
+        case .captureText: "Capture Text / QR (OCR)"
         case .recordScreen: "Record Screen"
         case .recordGIF: "Record GIF"
         case .history: "Capture History"
